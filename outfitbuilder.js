@@ -21,6 +21,10 @@ const closet = [
     color: "pink",
     seasons: ["spring", "fall"],
   },
+  { id: "bluestripes", name: "Blue Stripe Top", type: "top",
+    image: "bluestripes.jpg", color: "blue", seasons: ["fall"] },
+  { id: "navypolkadot", name: "Navy polka dot top", type: "top",
+    image: "navypolkadot.jpeg", color: "blue", seasons: ["fall", "winter"] },
   {
     id: "straightjean",
     name: "Straight-leg jeans",
