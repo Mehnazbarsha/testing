@@ -1,3 +1,4 @@
+// test
 // ============================================================
 //  YOUR CLOSET
 //  To add a new item, copy one of these blocks and change it.
@@ -14,6 +15,22 @@ const closet = [
     seasons: ["fall", "winter"],
   },
   {
+    id: "navypolkadot",
+    name: "Navy polka dot top",
+    type: "top",
+    image: "navypolkadot.jpeg",
+    color: "blue",
+    seasons: ["fall", "winter"],
+  },
+  {
+    id: "lightbluecreamstripes",
+    name: "Light blue & cream stripes top",
+    type: "top",
+    image: "lightbluecreamstripes.avif",
+    color: "blue",
+    seasons: ["fall", "winter"],
+  },
+  {
     id: "pinkstripes",
     name: "Pink striped top",
     type: "top",
@@ -21,10 +38,30 @@ const closet = [
     color: "pink",
     seasons: ["spring", "fall"],
   },
-  { id: "bluestripes", name: "Blue Stripe Top", type: "top",
-    image: "bluestripes.jpg", color: "blue", seasons: ["fall"] },
-  { id: "navypolkadot", name: "Navy polka dot top", type: "top",
-    image: "navypolkadot.jpeg", color: "blue", seasons: ["fall", "winter"] },
+  {
+    id: "ribbedlilac",
+    name: "Ribbed lilac top",
+    type: "top",
+    image: "ribbedlilac.avif",
+    color: "lilac",
+    seasons: ["spring", "fall"],
+  },
+  {
+    id: "whitetank",
+    name: "White tank",
+    type: "top",
+    image: "whitetank.avif",
+    color: "white",
+    seasons: ["spring", "summer"],
+  },
+  {
+    id: "bluestripes",
+    name: "Blue stripe top",
+    type: "top",
+    image: "bluestripes.jpg",
+    color: "blue",
+    seasons: ["fall"],
+  },
   {
     id: "straightjean",
     name: "Straight-leg jeans",
