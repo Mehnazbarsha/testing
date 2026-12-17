@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit Builder</title>
+  <link rel="stylesheet" href="outfitbuilder.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back">← Back to closet</a>
+    <h1>Build an Outfit</h1>
+  </header>
+
+  <!-- Season filter: the buttons are filled in by outfitbuilder.js -->
+  <nav id="season-filter" class="season-filter" aria-label="Filter by season"></nav>
+
+  <div class="builder">
+    <!-- LEFT: the closet -->
+    <section class="closet-side">
+      <h2>Tops</h2>
+      <div id="tops-grid" class="grid"></div>
+
+      <h2>Bottoms</h2>
+      <div id="bottoms-grid" class="grid"></div>
+    </section>
+
+    <!-- RIGHT: the outfit you're building -->
+    <aside class="outfit-side">
+      <h2>Your Outfit</h2>
+
+      <div id="top-slot" class="slot">
+        <p class="slot-empty">Pick a top</p>
+      </div>
+      <div id="bottom-slot" class="slot">
+        <p class="slot-empty">Pick a bottom</p>
+      </div>
+
+      <div class="outfit-actions">
+        <button id="check-btn" class="primary" disabled>Does this look good?</button>
+        <button id="clear-btn" class="secondary">Clear</button>
+      </div>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <script src="outfitbuilder.js"></script>
+</body>
+</html>

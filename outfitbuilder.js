@@ -1,0 +1,178 @@
+// ============================================================
+//  YOUR CLOSET
+//  To add a new item, copy one of these blocks and change it.
+//  type:    "top" or "bottom"
+//  seasons: any of "spring", "summer", "fall", "winter"
+// ============================================================
+const closet = [
+  {
+    id: "brownhenly",
+    name: "Brown henley",
+    type: "top",
+    image: "brownhenly.avif",
+    color: "brown",
+    seasons: ["fall", "winter"],
+  },
+  {
+    id: "pinkstripes",
+    name: "Pink striped top",
+    type: "top",
+    image: "pinkstripes.avif",
+    color: "pink",
+    seasons: ["spring", "fall"],
+  },
+  {
+    id: "straightjean",
+    name: "Straight-leg jeans",
+    type: "bottom",
+    image: "straightjean.jpeg",
+    color: "blue",
+    seasons: ["spring", "summer", "fall", "winter"],
+  },
+  {
+    id: "polkadotskirt",
+    name: "Polka dot skirt",
+    type: "bottom",
+    image: "polkadotskirt.avif",
+    color: "black",
+    seasons: ["spring", "summer"],
+  },
+];
+
+const seasons = ["all", "spring", "summer", "fall", "winter"];
+
+// What's currently picked
+let currentSeason = "all";
+let outfit = { top: null, bottom: null };
+
+// Grab the parts of the page we need
+const seasonFilter = document.getElementById("season-filter");
+const topsGrid = document.getElementById("tops-grid");
+const bottomsGrid = document.getElementById("bottoms-grid");
+const topSlot = document.getElementById("top-slot");
+const bottomSlot = document.getElementById("bottom-slot");
+const checkBtn = document.getElementById("check-btn");
+const clearBtn = document.getElementById("clear-btn");
+const feedback = document.getElementById("feedback");
+
+// ---------- Season filter buttons ----------
+function renderSeasonButtons() {
+  seasonFilter.innerHTML = "";
+
+  seasons.forEach((season) => {
+    const btn = document.createElement("button");
+    btn.textContent = season[0].toUpperCase() + season.slice(1);
+    if (season === currentSeason) btn.classList.add("active");
+
+    btn.addEventListener("click", () => {
+      currentSeason = season;
+      feedback.textContent = "";
+      renderSeasonButtons();
+      renderCloset();
+    });
+
+    seasonFilter.appendChild(btn);
+  });
+}
+
+// ---------- Clothing grids ----------
+function renderCloset() {
+  // Only show items that match the chosen season
+  const visible = closet.filter(
+    (item) => currentSeason === "all" || item.seasons.includes(currentSeason)
+  );
+
+  fillGrid(topsGrid, visible.filter((item) => item.type === "top"));
+  fillGrid(bottomsGrid, visible.filter((item) => item.type === "bottom"));
+}
+
+function fillGrid(grid, items) {
+  grid.innerHTML = "";
+
+  if (items.length === 0) {
+    grid.innerHTML = '<p class="empty-message">Nothing for this season yet.</p>';
+    return;
+  }
+
+  items.forEach((item) => {
+    const card = document.createElement("button");
+    card.className = "clothing-card";
+    if (outfit[item.type] && outfit[item.type].id === item.id) {
+      card.classList.add("selected");
+    }
+
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.name}">
+      <span>${item.name}</span>
+    `;
+
+    card.addEventListener("click", () => selectItem(item));
+    grid.appendChild(card);
+  });
+}
+
+// ---------- Picking an item ----------
+function selectItem(item) {
+  // Clicking the item that's already picked takes it off
+  if (outfit[item.type] && outfit[item.type].id === item.id) {
+    outfit[item.type] = null;
+  } else {
+    outfit[item.type] = item;
+  }
+
+  feedback.textContent = "";
+  renderCloset();
+  renderOutfit();
+}
+
+// ---------- The outfit panel on the right ----------
+function renderOutfit() {
+  fillSlot(topSlot, outfit.top, "Pick a top");
+  fillSlot(bottomSlot, outfit.bottom, "Pick a bottom");
+
+  // Only allow the check once there's a full outfit
+  checkBtn.disabled = !(outfit.top && outfit.bottom);
+}
+
+function fillSlot(slot, item, emptyText) {
+  if (item) {
+    slot.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+    slot.classList.add("filled");
+  } else {
+    slot.innerHTML = `<p class="slot-empty">${emptyText}</p>`;
+    slot.classList.remove("filled");
+  }
+}
+
+// ---------- Buttons ----------
+clearBtn.addEventListener("click", () => {
+  outfit = { top: null, bottom: null };
+  feedback.textContent = "";
+  renderCloset();
+  renderOutfit();
+});
+
+checkBtn.addEventListener("click", () => {
+  feedback.textContent = checkOutfit(outfit.top, outfit.bottom);
+});
+
+// ============================================================
+//  OUTFIT CHECK — placeholder for the AI
+//  Later, replace the inside of this function with a call to
+//  an AI. It already receives both items with their name,
+//  color and seasons, which is what the AI will need.
+// ============================================================
+function checkOutfit(top, bottom) {
+  const sharedSeasons = top.seasons.filter((s) => bottom.seasons.includes(s));
+
+  if (sharedSeasons.length === 0) {
+    return `Hmm, the ${top.name.toLowerCase()} and ${bottom.name.toLowerCase()} are meant for different seasons.`;
+  }
+
+  return `Nice! This works for ${sharedSeasons.join(", ")}. (AI feedback coming soon ✨)`;
+}
+
+// Start the page
+renderSeasonButtons();
+renderCloset();
+renderOutfit();

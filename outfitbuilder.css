@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 30px 40px;
+  background-color: #fffafb;
+  color: #222;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.back {
+  display: block;
+  text-align: left;
+  color: #d6336c;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 20px 0 10px;
+}
+
+/* ---------- Season filter ---------- */
+.season-filter {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.season-filter button {
+  padding: 8px 18px;
+  border: 2px solid #d6336c;
+  border-radius: 20px;
+  background: white;
+  color: #d6336c;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.season-filter button.active {
+  background: #d6336c;
+  color: white;
+}
+
+/* ---------- Page layout: closet on the left, outfit on the right ---------- */
+.builder {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- Clothing grids ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.clothing-card {
+  width: 140px;
+  padding: 8px;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.clothing-card:hover {
+  transform: translateY(-3px);
+}
+
+.clothing-card.selected {
+  border-color: #d6336c;
+}
+
+.clothing-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+}
+
+.clothing-card span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+.empty-message {
+  color: #888;
+  font-style: italic;
+}
+
+/* ---------- Outfit panel ---------- */
+.outfit-side {
+  position: sticky;      /* stays on screen while you scroll the closet */
+  top: 20px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.outfit-side h2 {
+  margin-top: 0;
+}
+
+.slot {
+  height: 220px;
+  margin-bottom: 10px;
+  border: 2px dashed #e5c3cf;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf3f6;
+}
+
+.slot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.slot.filled {
+  border-style: solid;
+  background: #f5f5f5;
+}
+
+.slot-empty {
+  color: #b58b9a;
+}
+
+.outfit-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.outfit-actions button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.primary {
+  background: #d6336c;
+  color: white;
+  border: none;
+}
+
+.primary:disabled {
+  background: #e9a9bf;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: white;
+  color: #d6336c;
+  border: 2px solid #d6336c;
+}
+
+.feedback {
+  margin-top: 15px;
+  min-height: 1.5em;
+  color: #555;
+}
+
+/* ---------- Small screens: stack the outfit under the closet ---------- */
+@media (max-width: 750px) {
+  body {
+    padding: 20px;
+  }
+
+  .builder {
+    grid-template-columns: 1fr;
+  }
+
+  .outfit-side {
+    position: static;
+  }
+}
