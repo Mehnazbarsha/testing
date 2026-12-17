@@ -32,24 +32,65 @@ h2 {
 .season-filter {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  align-items: center;
+  gap: 14px;
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
-.season-filter button {
-  padding: 8px 18px;
+/* "All" button: a simple pill */
+.all-btn {
+  align-self: center;
+  padding: 10px 22px;
   border: 2px solid #d6336c;
   border-radius: 20px;
   background: white;
   color: #d6336c;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 0.95rem;
 }
 
-.season-filter button.active {
+.all-btn.active {
   background: #d6336c;
   color: white;
+}
+
+/* Season buttons: icon with the name underneath */
+.season-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 84px;
+  padding: 8px 4px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #666;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: transform 0.15s, opacity 0.15s, background-color 0.15s;
+}
+
+.season-btn img {
+  width: 48px;
+  height: 48px;
+}
+
+.season-btn:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.season-btn.active {
+  opacity: 1;
+  background: #ffe3ec;
+  border-color: #f3c1d3;
+  color: #d6336c;
+  font-weight: 600;
 }
 
 /* ---------- Page layout: closet on the left, outfit on the right ---------- */
@@ -197,4 +238,13 @@ h2 {
   .outfit-side {
     position: static;
   }
+}
+
+.wear-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
 }

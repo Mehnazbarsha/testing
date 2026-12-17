@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Your Outfit</title>
+  <link rel="stylesheet" href="document.css">
+</head>
+<body>
+  <header>
+    <a href="outfitbuilder.html" class="back">← Back to outfit builder</a>
+    <h1>Log Your Outfit</h1>
+  </header>
+
+  <!-- Shown when you arrive from the outfit builder -->
+  <section id="log-form" class="card" hidden>
+    <h2>Today's outfit</h2>
+    <div id="chosen-items" class="chosen-items"></div>
+
+    <h3>Photo of you wearing it</h3>
+    <label class="photo-picker">
+      <input type="file" id="photo-input" accept="image/*">
+      <span id="photo-placeholder">📷 Tap to add a photo</span>
+      <img id="photo-preview" alt="Your outfit photo" hidden>
+    </label>
+
+    <h3>How did you feel in it?</h3>
+    <div id="rating" class="rating"></div>
+
+    <h3>Notes <span class="optional">(optional)</span></h3>
+    <textarea id="notes" rows="3" placeholder="e.g. wore it to class, comfy but a bit cold"></textarea>
+
+    <button id="save-btn" class="primary" disabled>Save outfit</button>
+    <p id="save-message" class="message" aria-live="polite"></p>
+  </section>
+
+  <!-- Shown if you open this page without picking an outfit first -->
+  <section id="no-outfit" class="card" hidden>
+    <p>No outfit picked yet.</p>
+    <a href="outfitbuilder.html" class="primary link-button">Build an outfit</a>
+  </section>
+
+  <section class="history">
+    <h2>Past outfits</h2>
+    <div id="log-list" class="log-list"></div>
+  </section>
+
+  <script src="document.js"></script>
+</body>
+</html>

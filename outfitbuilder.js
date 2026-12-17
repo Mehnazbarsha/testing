@@ -1,4 +1,3 @@
-// test
 // ============================================================
 //  YOUR CLOSET
 //  To add a new item, copy one of these blocks and change it.
@@ -16,17 +15,9 @@ const closet = [
   },
   {
     id: "navypolkadot",
-    name: "Navy polka dot top",
+    name: "Navy Polkadot top",
     type: "top",
     image: "navypolkadot.jpeg",
-    color: "blue",
-    seasons: ["fall", "winter"],
-  },
-  {
-    id: "lightbluecreamstripes",
-    name: "Light blue & cream stripes top",
-    type: "top",
-    image: "lightbluecreamstripes.avif",
     color: "blue",
     seasons: ["fall", "winter"],
   },
@@ -39,28 +30,20 @@ const closet = [
     seasons: ["spring", "fall"],
   },
   {
-    id: "ribbedlilac",
-    name: "Ribbed lilac top",
-    type: "top",
-    image: "ribbedlilac.avif",
-    color: "lilac",
-    seasons: ["spring", "fall"],
-  },
-  {
-    id: "whitetank",
-    name: "White tank",
-    type: "top",
-    image: "whitetank.avif",
-    color: "white",
-    seasons: ["spring", "summer"],
-  },
-  {
     id: "bluestripes",
-    name: "Blue stripe top",
+    name: "Blue Stripe Top",
     type: "top",
     image: "bluestripes.jpg",
     color: "blue",
     seasons: ["fall"],
+  },
+  {
+    id: "whitetank",
+    name: "White tank top",
+    type: "top",
+    image: "whitetank.avif",
+    color: "white",
+    seasons: ["spring", "summer"],
   },
   {
     id: "straightjean",
@@ -95,14 +78,32 @@ const bottomSlot = document.getElementById("bottom-slot");
 const checkBtn = document.getElementById("check-btn");
 const clearBtn = document.getElementById("clear-btn");
 const feedback = document.getElementById("feedback");
+const wearBtn = document.getElementById("wear-btn");
 
 // ---------- Season filter buttons ----------
+// Icon pictures for each season (files in your project folder)
+const seasonIcons = {
+  spring: "cherry-blossom.png",
+  summer: "sun.png",
+  fall: "oak-leaf.png",
+  winter: "snowman.png",
+};
+
 function renderSeasonButtons() {
   seasonFilter.innerHTML = "";
 
   seasons.forEach((season) => {
+    const label = season[0].toUpperCase() + season.slice(1);
     const btn = document.createElement("button");
-    btn.textContent = season[0].toUpperCase() + season.slice(1);
+
+    if (season === "all") {
+      btn.className = "all-btn";
+      btn.textContent = "All";
+    } else {
+      btn.className = "season-btn";
+      btn.innerHTML = `<img src="${seasonIcons[season]}" alt=""><span>${label}</span>`;
+    }
+
     if (season === currentSeason) btn.classList.add("active");
 
     btn.addEventListener("click", () => {
@@ -173,6 +174,7 @@ function renderOutfit() {
 
   // Only allow the check once there's a full outfit
   checkBtn.disabled = !(outfit.top && outfit.bottom);
+  wearBtn.disabled = !(outfit.top && outfit.bottom);
 }
 
 function fillSlot(slot, item, emptyText) {
@@ -195,6 +197,11 @@ clearBtn.addEventListener("click", () => {
 
 checkBtn.addEventListener("click", () => {
   feedback.textContent = checkOutfit(outfit.top, outfit.bottom);
+});
+
+wearBtn.addEventListener("click", () => {
+  localStorage.setItem("currentOutfit", JSON.stringify(outfit));
+  window.location.href = "document.html";
 });
 
 // ============================================================
